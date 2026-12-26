@@ -324,7 +324,7 @@
         a
           color: var(--font-color)
           text-shadow: none
-          transition: background .3s ease-in-out,color 0s ease-in-out
+          transition: background .3s ease-in-out, color .3s ease-in-out
 
   &.nav-fixed
     #name-container
@@ -535,21 +535,21 @@
     font-size: 1.3em
 
     .menus_item
-      padding 0 0.4rem
+      padding 0 8px
       display flex
       flex-direction column
       align-items center
       margin auto
       position relative
       border-radius: 30px;
-      &:hover,
-      &:focus-within
-        .menus_item_child
-          display: flex
-          animation: menu-child-enter .3s ease .1s both
+      &:hover .menus_item_child,
+      & > a:focus-visible + .menus_item_child,
+      .menus_item_child:focus-within
+        display: flex
+        animation: menu-child-enter .3s ease .1s both
 
-          @media (prefers-reduced-motion: reduce)
-            animation: none
+        @media (prefers-reduced-motion: reduce)
+          animation: none
 
       .menus_item_child
         display: none
@@ -557,7 +557,8 @@
         position: absolute
         top: 35px
         margin: 8px 0 0
-        padding: 2px 2px 4px
+        padding: 4px 2px 6px
+        column-gap: 6px
         width: max-content
         border: none
         border-radius: 30px
@@ -583,7 +584,7 @@
             gap: 8px
             padding: 4px 10px
             line-height: 2
-            font-size: 16px
+            font-size: 16.8px
             color: var(--anzhiyu-fontcolor) !important
             text-shadow: none !important
             transition: .3s

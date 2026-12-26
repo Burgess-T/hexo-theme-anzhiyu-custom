@@ -551,6 +551,8 @@
   color var(--anzhiyu-white) !important
 
 #menus > div.menus_items a
+  if $site-name-font
+    font-family $site-name-font
   font-weight bold
 
 #menus .menus_item .menus_item_child .site-page.child.faa-parent.animated-hover .anzhiyu-icon-fan.faa-tada
@@ -708,7 +710,7 @@
 /* 媒体查询适配 */
 @media screen and (max-width: 1390px)
   #nav
-    padding 0 1.5rem
+    padding 0 30px
   #nav .mask-name-container
     padding 0 1.5rem
   div#menus
@@ -726,14 +728,32 @@
   #page-header.not-top-img
     margin-bottom 10px
   #nav
+    padding 0 16px
     border-bottom none
     background var(--anzhiyu-background)
   #page-header #nav #nav-right div
     margin-left .5rem
 
+// Keep all controls accessible beside the site name on narrow phones.
+@media screen and (max-width: 374px)
+  #page-header #nav #nav-right
+    > div
+      margin-left 2px
+
+    #nav-totop.long
+      width 35px
+
+      a.totopbtn
+        width 25px
+        #percent
+          display none
+        i
+          opacity 1
+          color var(--card-bg) !important
+
 @media screen and (min-width: 768px)
   .menus_item:hover > a.site-page
-    color var(--anzhiyu-white) !important
+    color var(--anzhiyu-card-bg) !important
     background var(--anzhiyu-main)
     transition 0.3s
     box-shadow var(--anzhiyu-shadow-main)
