@@ -543,8 +543,7 @@
       position relative
       border-radius: 30px;
       &:hover .menus_item_child,
-      & > a:focus-visible + .menus_item_child,
-      .menus_item_child:focus-within
+      &:focus-within .menus_item_child
         display: flex
         animation: menu-child-enter .3s ease .1s both
 
