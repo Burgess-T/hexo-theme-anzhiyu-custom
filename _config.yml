@@ -525,7 +525,7 @@ footer:
     cc:
       enable: false
       link: /copyright
-    linkList:
+    linkList: # 单项可选 image、alt、suffix，在文字后插入标志和后缀
       - link: https://github.com/anzhiyu-c/hexo-theme-anzhiyu
         text: 主题
       # - link: https://image.anheyu.com
@@ -845,6 +845,7 @@ aside:
   card_webinfo:
     enable: true
     post_count: true
+    visit_widget: # 51.LA 公开挂件的 quote.js 地址，只读首页总访问量
     last_push_date: false
     sort_order: # Don't modify the setting unless you know how it works
 

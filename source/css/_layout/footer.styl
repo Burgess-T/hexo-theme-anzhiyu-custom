@@ -17,25 +17,37 @@
       content: ''
 
 #footer-bar
-  padding: 1rem;
-  color: var(--anzhiyu-fontcolor);
-  margin-top: 1rem;
-  background: var(--anzhiyu-secondbg);
-  display: flex;
-  overflow: hidden;
-  z-index: 1002;
-  transition: 0.3s;
-  a
-    &:hover
-      color: var(--anzhiyu-lighttext);
+  padding: 20px
+  color: var(--anzhiyu-fontcolor)
+  margin-top: 20px
+  background: var(--anzhiyu-secondbg)
+  border-top: var(--style-border-always)
+  transition: .3s
+
   .footer-bar-link
-    margin-top: 8px;
-    margin-bottom: 8px;
-    margin-right: 1rem;
-    color: var(--anzhiyu-fontcolor);
-    font-size: 1rem;
-    font-weight: bold;
-    white-space: nowrap;
+    display: inline-flex
+    align-items: center
+    justify-content: center
+    gap: 8px
+    margin: 0 4px
+    padding: 8px
+    border-radius: 12px
+    color: var(--anzhiyu-fontcolor)
+    font-size: 16px
+    line-height: 1
+    font-weight: bold
+    white-space: nowrap
+
+    &:hover,
+    &:focus-visible
+      color: var(--anzhiyu-lighttext)
+      background: var(--anzhiyu-main-op)
+
+    .footer-link-logo
+      height: 32px
+      width: auto
+      object-fit: contain
+
     &.cc i
       margin-right: 0.7rem;
       font-size: 18px;
@@ -59,6 +71,26 @@
       flex-direction: row;
       flex-wrap: wrap;
       align-items: center;
+
+  @media screen and (max-width: 1060px)
+    .footer-bar-links,
+    .footer-bar-right
+      justify-content: center
+      width: 100%
+
+  +maxWidth768()
+    padding: 12px 8px 20px
+
+    .footer-bar-link
+      flex-wrap: wrap
+      gap: 4px
+      padding: 6px
+      font-size: 14px
+      line-height: 1.4
+      white-space: normal
+
+      .footer-link-logo
+        height: 24px
 
 #footer-wrap
   position: relative
@@ -92,17 +124,29 @@
         color: var(--anzhiyu-white);
         background: var(--anzhiyu-main);
 
-    .footer_mini_logo
-      width: 50px;
-      height: 50px;
-      object-fit: cover;
-      border-radius: 50%;
-      margin: 0 1rem;
-      cursor: pointer;
-      transition: cubic-bezier(0, 0, 0, 1.29) 0.5s;
-      -webkit-user-select: none;
+    .footer-to-top
+      display: flex
+      margin: 0 1rem
+      padding: 0
+      border: none
+      background: none
+      border-radius: 50%
+      cursor: pointer
+
       +maxWidth768()
-        display: none;
+        margin-top: 24px
+
+      &:hover .footer_mini_logo,
+      &:focus-visible .footer_mini_logo
+        transform: scale(1.2)
+
+    .footer_mini_logo
+      width: 50px
+      height: 50px
+      object-fit: contain
+      transition: transform .5s cubic-bezier(0, 0, 0, 1.29)
+      user-select: none
+
   #anzhiyu-footer
     display: flex;
     flex-direction: row;

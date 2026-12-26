@@ -1,4 +1,35 @@
 const anzhiyu = {
+  // Only read numeric counters from the public 51.LA widget. Never execute its script.
+  readVisitWidget: async url => {
+    const controller = new AbortController();
+    const cancel = () => controller.abort();
+    const timeout = setTimeout(cancel, 6500);
+    document.addEventListener("pjax:send", cancel, { once: true });
+    try {
+      const response = await fetch(url, {
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+        signal: controller.signal,
+        cache: "no-cache",
+      });
+      if (!response.ok) return;
+      const widget = await response.text();
+      // 1–4: today/yesterday UV and PV, 5: monthly PV, 6: total PV.
+      const matches = widget.matchAll(/<p>\s*<span>([1-6])<\/span>\s*<span>\s*(\d[\d,]*)\s*<\/span>\s*<\/p>/g);
+      const values = new Map();
+      for (const [, id, number] of matches) {
+        const value = Number(number.replaceAll(",", ""));
+        if (Number.isSafeInteger(value)) values.set(Number(id), value);
+      }
+      if (!controller.signal.aborted) return values;
+    } catch {
+      // A blocked widget or a PJAX navigation should leave the page's fallback in place.
+    } finally {
+      clearTimeout(timeout);
+      document.removeEventListener("pjax:send", cancel);
+    }
+  },
+
   debounce: (func, wait = 0, immediate = false) => {
     let timeout;
     return (...args) => {

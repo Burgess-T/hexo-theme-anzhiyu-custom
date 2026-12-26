@@ -1552,6 +1552,16 @@ document.addEventListener("DOMContentLoaded", function () {
       }, 500);
     }, 3000);
   }
+
+  async function updateVisitCount() {
+    const row = document.querySelector("#aside-content [data-visit-widget]");
+    if (!row) return;
+    const values = await anzhiyu.readVisitWidget(row.dataset.visitWidget);
+    if (!row.isConnected || !values?.has(6)) return;
+    row.querySelector(".item-count").textContent = values.get(6).toLocaleString();
+    row.hidden = false;
+  }
+
   function statistics51aInit() {
     const loadScript = (url, charset = "UTF-8", crossorigin, id) => {
       return new Promise((resolve, reject) => {
@@ -1793,7 +1803,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     GLOBAL_CONFIG.diytitle && changeDocumentTitle();
     scrollFnToDo();
-    GLOBAL_CONFIG_SITE.isHome && scrollDownInIndex();
+    if (GLOBAL_CONFIG_SITE.isHome) {
+      scrollDownInIndex();
+      updateVisitCount();
+    }
     addHighlightTool();
     GLOBAL_CONFIG.isPhotoFigcaption && addPhotoFigcaption();
     scrollFn();

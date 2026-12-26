@@ -4,7 +4,7 @@
     - let leftInfo = theme.footer.socialBar.left
     - let rightInfo = theme.footer.socialBar.right
     #footer_deal
-      each item, index in leftInfo
+      each item, index in (leftInfo || [])
         a.deal_link(href=url_for(item.link) title=item.title)
           if (item.icon.startsWith("fa"))
             i(class=`${item.icon}`)
@@ -13,8 +13,9 @@
               use(xlink:href=`#`+ item.icon)
           else if (item.icon.startsWith("anzhiyu"))
             i.anzhiyufont(class=`${item.icon}`)
-      img.footer_mini_logo(title=_p('footer.back_to_top'), alt=_p('footer.back_to_top') onclick="anzhiyu.scrollToDest(0, 500)", src=centerImg, size="50px")
-      each item, index in rightInfo
+      button.footer-to-top(type="button" title=_p('footer.back_to_top') onclick="anzhiyu.scrollToDest(0, 500)")
+        img.footer_mini_logo(alt=_p('footer.back_to_top') src=url_for(centerImg) width="50" height="50")
+      each item, index in (rightInfo || [])
         a.deal_link(href=url_for(item.link) title=item.title)
           if (item.icon.startsWith("fa"))
             i(class=`${item.icon}`)
@@ -84,7 +85,14 @@ if theme.footer.footerBar && theme.footer.footerBar.enable
             include ./third-party/footerBarSubtitle.pug
       .footer-bar-right
         each item in theme.footer.footerBar.linkList
-          a.footer-bar-link(href=url_for(item.link) title=item.text)=item.text
+          - const external = /^https?:\/\//i.test(item.link)
+          a.footer-bar-link(href=url_for(item.link) target=external ? '_blank' : null rel=external ? 'noopener noreferrer' : null)
+            if item.text
+              span= item.text
+            if item.image
+              img.footer-link-logo(src=url_for(item.image) alt=item.alt || '' height="32")
+            if item.suffix
+              span= item.suffix
         if theme.footer.footerBar.cc.enable
           a.footer-bar-link.cc(href=url_for(theme.footer.footerBar.cc.link) title=_p('footer.cc_license'))
             i.anzhiyufont.anzhiyu-icon-copyright-line

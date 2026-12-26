@@ -10,6 +10,12 @@ if theme.aside.card_webinfo.enable
             i.anzhiyufont.anzhiyu-icon-file-lines
             .item-name= _p('aside.card_webinfo.article_name') + " :"
           .item-count= site.posts.length
+      if theme.aside.card_webinfo.visit_widget && !theme.busuanzi.site_pv
+        .webinfo-item(hidden data-visit-widget=theme.aside.card_webinfo.visit_widget)
+          .webinfo-item-title
+            i.anzhiyufont.anzhiyu-icon-square-poll-vertical
+            .item-name= _p('aside.card_webinfo.site_pv_name') + " :"
+          .item-count
       if theme.runtimeshow.enable
         .webinfo-item
           .webinfo-item-title
