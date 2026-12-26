@@ -352,7 +352,7 @@
     top 50%
     transform translateY(-50%)
     margin auto
-    color var(--anzhiyu-white) !important
+    color var(--nav-active-text) !important
     font-weight 700
     line-height 2
 @media screen and (min-width: 1200px)
@@ -548,7 +548,7 @@
   display none
 
 #nav .nav-button a:hover
-  color var(--anzhiyu-white) !important
+  color var(--nav-active-text) !important
 
 #menus > div.menus_items a
   if $site-name-font
@@ -597,7 +597,7 @@
   transition 0s
 
 #blog_name #site-name:hover i
-  color white
+  color var(--nav-active-text)
   opacity 1
 
 #page-header #nav #nav-right .nav-button a i,
@@ -607,16 +607,8 @@
 
 #page-header #nav #nav-right .nav-button a:hover i,
 #page-header #nav #nav-left .nav-button a:hover i
-  color var(--anzhiyu-white)
+  color var(--nav-active-text)
   transition background 0.35s ease-in-out, color 0.2s ease-in-out
-
-[data-theme="dark"] #page-header #nav #nav-right .nav-button a i,
-[data-theme="dark"] #page-header #nav #nav-left .nav-button a i,
-[data-theme="dark"] #page-header #nav #nav-right .nav-button a i,
-[data-theme="dark"] #page-header #nav #nav-left .nav-button a i,
-[data-theme="dark"] #page-header.nav-fixed:not(.not-top-img) #nav .back-home-button
-  +maxWidth768()
-    color: #c9c9c9 !important
 
 /* 返回顶部按钮样式 */
 #nav-totop
@@ -633,7 +625,7 @@
   width 25px
   height 25px
   border-radius 40px
-  background var(--font-color)
+  background var(--nav-text)
   color var(--card-bg)
   transition all 0.3s ease-in-out
 
@@ -675,7 +667,7 @@
 
 #nav-totop:hover .totopbtn i
   opacity 1
-  color var(--anzhiyu-white)
+  color var(--nav-active-text)
   transition 0.3s
 
 #nav-totop .totopbtn i
@@ -752,8 +744,9 @@
           color var(--card-bg) !important
 
 @media screen and (min-width: 768px)
-  .menus_item:hover > a.site-page
-    color var(--anzhiyu-card-bg) !important
+  #nav .menus_item:hover > a.site-page,
+  #nav .menus_item > a.site-page:focus-visible
+    color var(--nav-active-text) !important
     background var(--anzhiyu-main)
     transition 0.3s
     box-shadow var(--anzhiyu-shadow-main)

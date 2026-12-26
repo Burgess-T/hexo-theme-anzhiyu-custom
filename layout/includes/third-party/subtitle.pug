@@ -1,6 +1,15 @@
 - const { effect,loop,source,sub,startDelay,typeSpeed,backSpeed } = theme.subtitle
 - let subContent = sub || new Array()
 
+script.
+  // Keep typing in sync with the reveal, even when the quote or Typed.js loads late.
+  function subtitleStartDelay() {
+    const title = document.getElementById('site-title')
+    const reveal = title?.getAnimations?.().find(animation => animation.animationName === 'hero-text')
+    const remaining = reveal ? Math.max(0, 1800 - reveal.currentTime) : 0
+    return remaining + !{startDelay}
+  }
+
 case source
   when 1
     script.
@@ -14,7 +23,7 @@ case source
               sub.unshift(data.hitokoto, from)
               window.typed = new Typed('#subtitle', {
                 strings: sub,
-                startDelay: !{startDelay},
+                startDelay: subtitleStartDelay(),
                 typeSpeed: !{typeSpeed},
                 loop: !{loop},
                 backSpeed: !{backSpeed},
@@ -46,7 +55,7 @@ case source
             sub.unshift(con, from)
             window.typed = new Typed('#subtitle', {
               strings: sub,
-              startDelay: !{startDelay},
+              startDelay: subtitleStartDelay(),
               typeSpeed: !{typeSpeed},
               loop: !{loop},
               backSpeed: !{backSpeed},
@@ -78,7 +87,7 @@ case source
               sub.unshift(content)
               window.typed = new Typed('#subtitle', {
                 strings: sub,
-                startDelay: !{startDelay},
+                startDelay: subtitleStartDelay(),
                 typeSpeed: !{typeSpeed},
                 loop: !{loop},
                 backSpeed: !{backSpeed},
@@ -107,7 +116,7 @@ case source
         if (!{effect}) { 
           window.typed = new Typed("#subtitle", {
             strings: !{JSON.stringify(subContent)},
-            startDelay: !{startDelay},
+            startDelay: subtitleStartDelay(),
             typeSpeed: !{typeSpeed},
             loop: !{loop},
             backSpeed: !{backSpeed}

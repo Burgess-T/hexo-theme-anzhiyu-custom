@@ -9,7 +9,6 @@
   // index
   &.full_page
     height: $index_top_img_height
-    background-attachment: fixed
     border-radius: 0
 
     #site-title,
@@ -285,7 +284,7 @@
       #nav-right .nav-button a,
       #nav-right #toggle-menu
         &:hover
-          color: var(--anzhiyu-white);
+          color: var(--nav-active-text);
           background: var(--anzhiyu-main);
           box-shadow: var(--anzhiyu-shadow-main);
     .post-meta-categories
@@ -298,7 +297,7 @@
       #nav-right .nav-button,
       #nav-right #toggle-menu
         a
-          color: var(--font-color)
+          color: var(--nav-text)
           text-shadow: none
       #center-console + label
         i
@@ -308,12 +307,13 @@
     #nav
       position: fixed
       z-index: 91
+      color: var(--nav-text)
       background: var(--anzhiyu-card-bg);
       outline: 1px solid var(--anzhiyu-card-border);
       transform: translateZ(0);
       top: 0
       #toggle-menu
-        color: var(--font-color)
+        color: var(--nav-text)
         text-shadow: none
         transition: background .3s ease-in-out,color 0s ease-in-out
       #blog_name,
@@ -322,7 +322,7 @@
       #nav-right .nav-button,
       #nav-right #toggle-menu
         a
-          color: var(--font-color)
+          color: var(--nav-text)
           text-shadow: none
           transition: background .3s ease-in-out, color .3s ease-in-out
 
@@ -488,6 +488,8 @@
     transform: translateY(0)
 
 #nav
+  --nav-text: var(--anzhiyu-fontcolor)
+  --nav-active-text: #fff
   position: fixed
   transition: .3s
   top: 0
@@ -584,13 +586,13 @@
             padding: 4px 10px
             line-height: 2
             font-size: 16.8px
-            color: var(--anzhiyu-fontcolor) !important
+            color: var(--nav-text) !important
             text-shadow: none !important
             transition: .3s
 
             &:hover,
             &:focus-visible
-              color: var(--anzhiyu-card-bg) !important
+              color: var(--nav-active-text) !important
               background: var(--anzhiyu-lighttext)
               box-shadow: none
 
@@ -625,7 +627,7 @@
     font-size: .78em
     cursor: pointer
     &:hover
-      color: var(--anzhiyu-white) !important
+      color: var(--nav-active-text) !important
 
 @keyframes move-forever
   0%

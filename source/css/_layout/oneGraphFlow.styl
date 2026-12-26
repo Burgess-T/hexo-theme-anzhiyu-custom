@@ -1,4 +1,116 @@
 if hexo-config('index_img')
+  // Animate only the artwork so the fixed navigation and text stay sharp.
+  #page-header.full_page
+    .home-hero
+      position: absolute
+      inset: 0
+      overflow: hidden
+      pointer-events: none
+
+    .home-hero-image
+      width: 100%
+      height: 100%
+
+      // Hao's 4 x 4 translucent stripe tile provides the shading in both modes.
+      &::after
+        content: ''
+        display: block
+        width: 100%
+        height: 100%
+        background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAABmJLR0QA/wD/AP+gvaeTAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAKUlEQVQImU3IMREAIAgAwJfNkQCEsH8cijjpMf6vnXlQaIiJFx+omEBfmqIEZLe2jzcAAAAASUVORK5CYII=') repeat
+
+    #site-title
+      position: relative
+      width: max-content
+      max-width: 100%
+      margin: 0 auto
+
+    #site-subtitle
+      position: relative
+      min-height: 1.5em
+
+    @media (prefers-reduced-motion: no-preference)
+      $hero-ease = cubic-bezier(.62, .21, .25, 1)
+
+      .home-hero-image
+        animation: hero-focus 2s $hero-ease backwards, hero-zoom 1.5s $hero-ease backwards
+
+      #site-title,
+      #site-subtitle
+        animation: hero-text 1.5s linear 1s backwards
+
+        &::after
+          content: ''
+          position: absolute
+          top: 0
+          left: 0
+          width: 0
+          height: 100%
+          border-radius: 12px
+          background: white
+          pointer-events: none
+          animation: hero-title-swipe 2s $hero-ease 1.5s backwards, hero-swipe-fade 2s $hero-ease 1.5s backwards
+
+      #site-title::after
+        top: .24em
+        height: 1.2em
+
+        +maxWidth768()
+          animation-name: hero-title-swipe
+
+      #site-subtitle::after
+        right: 0
+        margin: auto
+        animation-name: hero-subtitle-swipe, hero-swipe-fade
+
+        +maxWidth768()
+          animation-name: hero-subtitle-swipe
+
+  @keyframes hero-focus
+    from
+      filter: blur(50px)
+    to
+      filter: blur(0)
+
+  @keyframes hero-zoom
+    from
+      opacity: 0
+      transform: scale(1.5)
+    to
+      opacity: 1
+      transform: scale(1)
+
+  @keyframes hero-text
+    0%, 81%
+      color: rgba(255, 255, 255, 0)
+      text-shadow: none
+    100%
+      color: #fff
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, .15)
+
+  @keyframes hero-title-swipe
+    0%
+      left: 0
+      width: 0
+    50%
+      left: 0
+      width: 100%
+    100%
+      left: 100%
+      width: 0
+
+  @keyframes hero-subtitle-swipe
+    0%, 100%
+      width: 0
+    50%
+      width: 80%
+
+  @keyframes hero-swipe-fade
+    from
+      opacity: 1
+    to
+      opacity: 0
+
   #page-header.full_page:not(.nav-fixed) #nav
     background: transparent
 
@@ -9,7 +121,7 @@ if hexo-config('index_img')
       color: rgba(255, 255, 255, .7)
 
       &:hover
-        color: #fff
+        color: var(--nav-active-text)
 
   #page-header:not(.full_page),
   #page-header.nav-fixed
@@ -21,7 +133,7 @@ if hexo-config('index_img')
         .back-home-button,
         .nav-button a,
         #toggle-menu a
-          color: var(--font-color) !important
+          color: var(--nav-text)
 
   div#bbTimeList
     +maxWidth768()
