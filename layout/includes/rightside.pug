@@ -35,7 +35,7 @@ mixin rightsideItem(array)
 
 #rightside
   - const { enable, hide, show } = theme.rightside_item_order
-  - const hideArray = enable ? hide && hide.split(',') : ['readmode','translate','darkmode','hideAside']
+  - const hideArray = enable ? hide && hide.split(',') : ['readmode','translate','hideAside']
   - const showArray = enable ? show && show.split(',') : ['toc','chat','comment']
 
   
@@ -43,21 +43,14 @@ mixin rightsideItem(array)
     if hideArray
       +rightsideItem(hideArray)
   #rightside-config-show
-    if enable
-      if hide
-        button#rightside-config(type="button" title=_p("rightside.setting"))
-         i.anzhiyufont.anzhiyu-icon-gear
-    else
-      if is_post()
-        if (readmode || translate.enable || (darkmode.enable && darkmode.button))
-          button#rightside-config(type="button" title=_p("rightside.setting"))
-            i.anzhiyufont.anzhiyu-icon-gear
-      else if translate.enable || (darkmode.enable && darkmode.button)
-        button#rightside-config(type="button" title=_p("rightside.setting"))
-          i.anzhiyufont.anzhiyu-icon-gear
+    - const hasHiddenItems = (is_post() && readmode) || translate.enable || (aside.enable && aside.button && page.aside !== false)
+    if enable ? hide : hasHiddenItems
+      button#rightside-config(type="button" title=_p("rightside.setting"))
+        i.anzhiyufont.anzhiyu-icon-gear
 
     if showArray
       +rightsideItem(showArray)
 
-    button#go-up(type="button" title=_p("rightside.back_to_top"))
-      i.anzhiyufont.anzhiyu-icon-arrow-up
+    if theme.rightside_item_order.back_to_top !== false
+      button#go-up(type="button" title=_p("rightside.back_to_top"))
+        i.anzhiyufont.anzhiyu-icon-arrow-up

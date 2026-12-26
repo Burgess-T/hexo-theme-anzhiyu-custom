@@ -1774,6 +1774,7 @@ document.addEventListener("DOMContentLoaded", function () {
     navMusicEl = document.getElementById("nav-music");
     consoleEl = document.getElementById("console");
 
+    addDarkModeEventListener("nav-theme-toggle");
     addDarkModeEventListener("console", ".darkmode_switchbutton");
 
     if (GLOBAL_CONFIG_SITE.isPost) {

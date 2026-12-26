@@ -31,6 +31,13 @@ nav#nav
         .nav-button.only-home#travellings_button(title=_p('nav.travelling'))
           a.site-page(onclick='anzhiyu.totraveling()', title=_p('nav.travelling'), href='javascript:void(0);', rel='external nofollow', data-pjax-state='external')
             i.anzhiyufont.anzhiyu-icon-train
+      if darkmode.enable && darkmode.button
+        .nav-button#nav-theme-toggle
+          a.site-page(href='javascript:void(0);' title=_p('rightside.night_mode_title') aria-label=_p('rightside.night_mode_title'))
+            i.anzhiyufont.anzhiyu-icon-moon(aria-hidden="true")
+            svg(viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true")
+              circle(cx="12" cy="12" r="4")
+              path(d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5")
       .nav-button#randomPost_button
         a.site-page(onclick='toRandomPost()', title=_p('nav.random_post'), href='javascript:void(0);')
           i.anzhiyufont.anzhiyu-icon-dice
@@ -50,9 +57,9 @@ nav#nav
       !=partial('includes/anzhiyu/console', {}, {cache:true})
 
       div.nav-button#nav-totop
-        a.totopbtn(href='javascript:void(0);')
+        a.totopbtn(href='javascript:void(0);' onclick="anzhiyu.scrollToDest(0,500)" aria-label=_p('rightside.back_to_top'))
           i.anzhiyufont.anzhiyu-icon-arrow-up
-          span#percent(onclick="anzhiyu.scrollToDest(0,500)") 0
+          span#percent 0
 
       #toggle-menu
         a.site-page(href='javascript:void(0);' title=_p('nav.toggle_menu'))

@@ -749,7 +749,7 @@ font:
 # 左上角网站名字 主页居中网站名字
 blog_title_font:
   font_link:
-  font-family: PingFang SC, 'Hiragino Sans GB', 'Microsoft JhengHei', 'Microsoft YaHei', sans-serif
+  font-family: '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif'
 
 # The setting of divider icon (水平分隔线图标设置)
 hr_icon:
@@ -931,7 +931,8 @@ darkmode:
 # Don't repeat 不要重複
 rightside_item_order:
   enable: false
-  hide: # readmode,translate,darkmode,hideAside
+  back_to_top: true
+  hide: # readmode,translate,hideAside
   show: # toc,chat,comment
 
 # Lightbox (图片大图查看模式)

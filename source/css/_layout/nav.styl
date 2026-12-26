@@ -225,18 +225,13 @@
 /* 顶栏修改 */
 #nav .menus_items .menus_item a
   border-radius 50px
-#nav .menus_items .menus_item .menus_item_child li a
-  padding 2px 16px
-  border-radius 50px
-  transition: .3s !important
-#nav .menus_items .menus_item .menus_item_child li:hover a
-  color white !important
 
-#nav .menus_items .menus_item .menus_item_child li
-  border-radius 50px
-  transition all 0.3s
-  display inline-block
-  margin 0 3px
+#nav-theme-toggle svg,
+[data-theme="dark"] #nav-theme-toggle i
+  display none
+
+[data-theme="dark"] #nav-theme-toggle svg
+  display block
 
 #site-name, .shuoshuo
   white-space nowrap
@@ -384,12 +379,13 @@
   -webkit-animation-timing-function ease-in
 
 #menus > div.menus_items > div > a
-  letter-spacing 0.3rem
+  letter-spacing 6px
+  font-size 16.8px
   font-weight 700
-  padding 0em 0.8em 0em 1em
+  padding 0 8px 0 14px
   height 35px
   line-height 35px
-  transition: color 0s !important
+  transition .3s
 
 #nav div#toggle-menu
   padding 2px 0 4px 6px
@@ -590,10 +586,10 @@
 #blog_name #site-name .title
   transition 0.3s
   letter-spacing normal
-  font-size: 1.2rem;
+  font-size: 1.3em
+  font-weight: 700
   padding: 0 5px;
-  line-height: 2rem;
-  transition: color 0s;
+  line-height: 2;
 
 .post #blog_name #site-name .title
   transition 0s
