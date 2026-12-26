@@ -1136,7 +1136,21 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   };
 
-  const mouseleaveHomeCard = function () {
+  const initHomeCards = function () {
+    // Leave links to the browser / PJAX. Only clicks on the rest of the card need forwarding.
+    document.querySelectorAll("#recent-posts > .recent-post-item, .topGroup .recent-post-item").forEach(card => {
+      const title = card.querySelector("a.article-title");
+      if (!title) return;
+      card.addEventListener("click", event => {
+        if (event.defaultPrevented || event.target.closest("a, button") || window.getSelection()?.isCollapsed === false) return;
+        if (event.ctrlKey || event.metaKey || event.shiftKey) {
+          window.open(title.href, "_blank", "noopener");
+        } else {
+          title.click();
+        }
+      });
+    });
+
     const topGroup = document.querySelector(".topGroup");
     if (!topGroup) return;
     //首页大卡片恢复显示
@@ -1829,7 +1843,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // 如果当前页有评论就执行函数
     if (document.getElementById("post-comment")) owoBig();
 
-    mouseleaveHomeCard();
+    initHomeCards();
     coverColor();
     listenToPageInputPress();
     openMobileMenu();
