@@ -55,3 +55,137 @@
       line-height: 1;
   +maxWidth1200()
     display: none;
+
+// Use the same links for the wide welcome card and the compact horizontal list.
+if hexo-config('home_top.category_in_banner')
+  #home_top .swiper_container_card
+    margin-top: 10px
+
+    +maxWidth768()
+      margin-top: 0
+
+#bannerGroup.inline-categories
+  @media screen and (min-width: 1201px)
+    flex: 1 1 0
+    margin-right: 20px
+    min-width: 0
+    height: 338px
+
+    & + .topGroup
+      flex: 1 1 0
+      height: 338px
+      gap: 10px
+
+      .todayCard
+        width: 100%
+        margin: 0
+
+      .recent-post-item
+        flex: 0 0 calc((100% - 20px) / 3)
+        min-width: 0
+        margin: 0
+
+    #random-banner
+      height: 100%
+      margin: 0
+
+    .banners-title
+      top: 40px
+      left: 30px
+
+    #skills-tags-group-all
+      transform: none
+      pointer-events: none
+
+      .tags-group-wrapper
+        margin: 0 0 0 auto
+        width: 320px
+        flex-wrap: wrap
+        animation: banner-icons-up 60s linear infinite
+
+        @media (prefers-reduced-motion: reduce)
+          animation: none
+
+      .tags-group-icon-pair
+        display: flex
+        margin-left: 20px
+
+        .tags-group-icon:nth-child(even)
+          transform: none
+          margin: 20px 0 0 20px
+
+    .categoryGroup
+      position: absolute
+      bottom: 32px
+      left: 40px
+      flex-direction: column
+      align-items: flex-start
+      gap: 12px
+      height: auto
+      width: auto
+      min-width: 0
+
+    .categoryItem
+      width: auto
+      margin: 0
+      border-radius: 60px
+      box-shadow: none !important
+
+    .categoryButton
+      display: inline-flex
+      flex-direction: row-reverse
+      align-items: center
+      gap: 5px
+      padding: 8px 18px 8px 14px
+      font-size: 16px
+      font-weight: normal
+      line-height: 2
+      border-radius: inherit
+      transition: background-position .3s
+
+      &:hover,
+      &:focus-visible
+        color: #fff
+        background-position: 100% 0
+
+      &::after
+        content: none
+
+      .categoryButtonText
+        padding: 0
+
+      i, svg
+        position: static
+        width: 1em
+        font-size: 1em
+        opacity: 1
+        filter: none
+        transform: none
+
+  +maxWidth1200()
+    #random-banner
+      display: contents
+
+    .banners-title,
+    #skills-tags-group-all
+      display: none
+
+    .categoryItem:only-child
+      height: 100%
+
+    .categoryButton
+      display: flex
+      align-items: center
+      line-height: normal
+
+      &::after
+        content: none
+
+    +maxWidth768()
+      .categoryGroup,
+      .categoryItem
+        min-width: 130px
+
+@keyframes banner-icons-up
+  to
+    transform: translateY(-50%)

@@ -46,9 +46,9 @@
 }
 
 .topGroup .todayCard .todayCard-info .todayCard-title {
-  font-size: 28px;
+  font-size: 32px;
   font-weight: bold;
-  line-height: 36px;
+  line-height: 40px;
 }
 .topGroup .todayCard .todayCard-cover {
   position: absolute;
@@ -57,6 +57,7 @@
   top: 0;
   left: 0;
   background-size: cover;
+  filter: none;
   z-index: -1;
   transition: 0.3s;
 }
@@ -86,6 +87,7 @@
   -webkit-backdrop-filter: blur(20px);
   transform: translateZ(0);
   height: 40px;
+  backdrop-filter: saturate(180%) blur(20px);
   width: 125px;
   justify-content: center;
 }
@@ -99,16 +101,6 @@
   margin-right: 8px;
   font-size: 22px;
 }
-.topGroup .todayCard::after {
-  position: absolute;
-  content: "";
-  width: 100%;
-  height: 100%;
-  top: 0;
-  left: 0;
-  box-shadow: 0 -109px 133px -9px #000000 inset;
-}
-
 .topGroup .todayCard.hide {
   opacity: 0;
   pointer-events: none;

@@ -648,6 +648,7 @@ table_interlaced_discoloration: false
 
 # 首页双栏显示
 article_double_row: true
+article_card_polish: false # 鼠标悬停首页文章时显示扫光
 
 # The top_img settings of home page
 # default: top img - full screen, site info - middle (默认top_img全屏，site_info在中间)
@@ -1049,6 +1050,7 @@ css_prefix: true
 home_top:
   enable: true # 开关
   timemode: date #date/updated
+  category_in_banner: false # 将分类按钮嵌入欢迎卡片，替代悬停随机文章
   title: 生活明朗
   subTitle: 万物可爱。
   siteText: anheyu.com
